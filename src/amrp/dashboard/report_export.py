@@ -196,7 +196,7 @@ def markdown_to_html(markdown: str, title: str) -> str:
 
 def pdf_available() -> bool:
     try:
-        import fpdf  # noqa: F401
+        import fpdf  # type: ignore[import-untyped]  # noqa: F401
     except ImportError:
         return False
     return True
@@ -206,9 +206,9 @@ def markdown_to_pdf(markdown: str, title: str) -> bytes:
     """Formatted A4 PDF of the report. Requires the optional ``fpdf2`` package."""
 
     from fpdf import FPDF
-    from fpdf.enums import XPos, YPos
+    from fpdf.enums import XPos, YPos  # type: ignore[import-untyped]
 
-    class _Pdf(FPDF):
+    class _Pdf(FPDF):  # type: ignore[misc]
         def header(self) -> None:
             self.set_font("Helvetica", "B", 8)
             self.set_text_color(110, 120, 140)
@@ -259,7 +259,7 @@ def markdown_to_pdf(markdown: str, title: str) -> bytes:
             pdf.set_draw_color(201, 211, 230)
             with pdf.table(
                 line_height=4.2,
-                headings_style=_heading_style(),
+                headings_style=_heading_style(),  # type: ignore[no-untyped-call]
                 text_align="LEFT",
             ) as tbl:
                 for r in rows:
@@ -279,6 +279,6 @@ def markdown_to_pdf(markdown: str, title: str) -> bytes:
 
 
 def _heading_style():  # type: ignore[no-untyped-def]
-    from fpdf.fonts import FontFace
+    from fpdf.fonts import FontFace  # type: ignore[import-untyped]
 
     return FontFace(emphasis="BOLD", color=(11, 61, 145), fill_color=(232, 238, 251))
